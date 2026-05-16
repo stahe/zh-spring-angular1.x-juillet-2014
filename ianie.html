@@ -1,0 +1,854 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="客户端-服务器示例 - AngularJS 1.x / Spring 4">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/zh-spring-angular1.x-juillet-2014/ianie.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="spring-4-uui.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>1. 简介 - 客户端-服务器示例 - AngularJS 1.x / Spring 4</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "客户端-服务器示例 - AngularJS 1.x / Spring 4";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="客户端-服务器示例 - AngularJS 1.x / Spring 4" class="md-header__button md-logo" aria-label="客户端-服务器示例 - AngularJS 1.x / Spring 4" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            客户端-服务器示例 - AngularJS 1.x / Spring 4
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. 简介
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/zh-spring-angular1.x-juillet-2014" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="客户端-服务器示例 - AngularJS 1.x / Spring 4" class="md-nav__button md-logo" aria-label="客户端-服务器示例 - AngularJS 1.x / Spring 4" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    客户端-服务器示例 - AngularJS 1.x / Spring 4
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/zh-spring-angular1.x-juillet-2014" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欢迎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ianie.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. 应用程序架构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. 使用的工具
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. 应用程序功能
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3. 应用程序功能">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1. 创建数据库
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-web-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2. Web 服务器 / JSON 实现
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-angular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3. 实现 Angular 客户端
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spring-4-uui.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Spring 4 服务器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="angular-js-euuan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Angular JS 客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uningingonghengu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 运行应用程序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ieun.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 结论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 附录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading1882601168461456"></a></p>
+<h1 id="1">1. <span style="color: #365f91"><strong><span style="color: #365f91">简介</span></strong></span></h1>
+<p>文档的PDF版本可在此处获取 |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQDLIZzYe_NMR6wD4AxYOuU4AXX8o7_09as3RB6m_LZ7rwE?e=SbKsYR">HERE</a>|。</p>
+<p>文档中的示例可在此处查看 |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQAj6GxmG6PETYZKRGkHmlOrAUHOZ-GVlbDnmJcaNHRoPxA?e=gOiCp3">HERE</a>|。</p>
+<p>在此，我们将通过一个客户端/服务器示例介绍两个框架：</p>
+<ul>
+<li>客户端使用 <strong>AngularJS</strong>。为简便起见，下文将简称为 <strong>Angular</strong>；</li>
+<li>服务器端使用 <strong>Spring 4</strong>。为简便起见，下文将简称为 <strong>Spring</strong>；</li>
+</ul>
+<p>阅读本文需要具备以下先决条件：</p>
+<ul>
+<li>具备中级 Java EE 知识；</li>
+<li>了解 JPA（Java Persistence API），该技术将用于访问数据库；</li>
+<li>了解至少一个旧版本的 Spring，以便理解该框架的设计理念；</li>
+<li>具备使用 Maven 配置 Java 项目的经验；</li>
+<li>对 Web 应用程序中 HTTP 通信的基本理解；</li>
+<li>常见的 HTML 标签；</li>
+<li>具备 JavaScript 的基础知识；</li>
+</ul>
+<p>其他必要的知识将在案例研究过程中逐步介绍和讲解。</p>
+<p><strong>本文档并非课程，且在许多方面尚不完整</strong>。若想进一步了解这两个框架，可参考以下资料：</p>
+<ul>
+<li><strong>[ref1]</strong>：<strong>Adam Freeman</strong> 所著、<strong>Apress</strong> 出版的《<strong>Pro</strong> <strong><span style="color: #000000">AngularJS</span></strong>》。这是一本非常优秀的书籍。书中示例的源代码可在 [<a href="http://www.apress.com/downloadable/download/sample/sample_id/1527/"><u><span style="color: #0563c1">http://www.apress.com/downloadable/download/sample/sample_id/1527/</span></u></a>] 免费获取；</li>
+<li>[<strong>ref2</strong>]：AngularJS 官方文档 [<a href="https://docs.angularjs.org/guide"><u><span style="color: #0563c1">https://docs.angularjs.org/guide</span></u></a>]</li>
+<li><strong>[ref3]</strong>：O&#x27;Reilly 出版的《<strong>Spring Data</strong>》[<a href="http://shop.oreilly.com/product/0636920024767.do"><u><span style="color: #0563c1">http://shop.oreilly.com/product/0636920024767.do</span></u></a>]，该书涵盖了使用 [Spring Data] 框架访问数据的方法，无论是关系型数据库还是非关系型数据库（NoSQL）；</li>
+<li>[<strong>ref4</strong>]: <strong>Apress</strong> 出版的《<strong>Pro Spring 3</strong>》一书。虽然这是 Spring 4 的前身，但书中已涵盖了主要概念；</li>
+<li>[<strong>ref5</strong>]：Spring 4 参考文档 [<a href="http://docs.spring.io/spring/docs/current/spring-framework-reference/pdf/spring-framework-reference.pdf"><u><span style="color: #0563c1">http://docs.spring.io/spring/docs/current/spring-framework-reference/pdf/spring-framework-reference.pdf</span></u></a>]。</li>
+</ul>
+<p>本文所使用的资料来源包括上述引用的文献，以及在多次调试过程中不可或缺的 [<a href="http://stackoverflow.com/"><u><span style="color: #0563c1">http://stackoverflow.com/</span></u></a>]。</p>
+<p><a id="refheading99511454977699"></a></p>
+<h2 id="11">1.1. <span style="color: #4f81bd">应用程序架构</span></h2>
+<p><span style="color: #000000">本文所讨论的应用程序将采用以下架构：</span></p>
+<p><img src="images/1000000000000294000002EC2BFC7EC3.png" width="396" height="449" style="width:10.479cm;height:11.876cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000294000002EC2BFC7EC3.png" /></p>
+<ul>
+<li><span style="color: #000000">在[1]中，Web服务器向浏览器提供静态页面。这些页面包含一个基于MVC（模型-视图-控制器）模式构建的AngularJS应用程序。此处的模型同时涵盖视图和业务领域，由[服务]层表示；</span></li>
+<li><span style="color: #000000">用户将与浏览器中呈现的视图进行交互。用户的操作有时需要向 Spring 4 服务器 [2] 发起查询。服务器将处理请求并返回 JSON（JavaScript 对象表示法）响应 [3]。该响应将用于更新呈现给用户的视图。</span></li>
+</ul>
+<p><a id="refheading2334501890746156"></a></p>
+<h2 id="12">1.2. <span style="color: #4f81bd">使用的工具</span></h2>
+<p><span style="color: #000000">本文档中使用了以下开发工具：</span></p>
+<ul>
+<li><a href="http://spring.io/tools/sts"><u><span style="color: #0563c1">Spring Tool Suite</span></u></a><span style="color: #000000">（用于 Spring 服务器）：可免费下载；</span></li>
+<li><a href="http://www.jetbrains.com/webstorm/download/"><u><span style="color: #0563c1">WebStorm</span></u></a><span style="color: #000000">（用于 Angular 客户端）：提供为期一个月的免费试用版；</span></li>
+<li><span style="color: #000000">用于管理 MySQL 5 数据库的 </span><a href="http://www.wampserver.com/"><u><span style="color: #0563c1">Wampserver</span></u></a><span style="color: #000000">：可免费下载；</span></li>
+</ul>
+<p><span style="color: #000000">第</span><a href="#refheading1633352067866943"><u><span style="color: #0563c1"> 6</span></u></a><span style="color: #000000"> 节介绍了这些工具及其他工具的安装方法。</span></p>
+<p><a id="refheading569731429907001"></a></p>
+<h2 id="13">1.3. <span style="color: #4f81bd">应用程序功能</span></h2>
+<p>示例代码可作为可下载的 <em>ZIP</em> 文件在 |此处| 获取。</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000143000000C518B73801.png" width="226" height="138" style="display:inline-block; margin:4px;width:5.98cm;height:3.648cm;" class="odt-zoomable" data-zoom-src="images/1000000000000143000000C518B73801.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000C0000000698BA386CB.png" width="135" height="74" style="display:inline-block; margin:4px;width:3.56cm;height:1.947cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C0000000698BA386CB.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">服务器端代码位于 [rdvmedecins-metier-dao-v2] 和 [rdvmedecins-webapi-v3] 文件夹中；</span></li>
+<li><span style="color: #000000">客户端位于 [rdvmedecins-angular-v2] 文件夹中；</span></li>
+<li><span style="color: #000000">用于生成 MySQL5 数据库的 SQL 脚本位于 [database] 文件夹中；</span>
+<a id="refheading569751429907001"></a></li>
+</ul>
+<h3 id="131">1.3.1. <span style="color: #4f81bd">创建数据库</span></h3>
+<p><span style="color: #000000">为了测试应用程序，我们首先使用 SQL 脚本 [dbrdvmedecins.sql] 创建数据库。我们使用 WampServer 中的 [PhpMyAdmin] 工具：</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007C70000029FB2050FBF.png" width="680" height="229" style="display:inline-block; margin:4px;width:17.999cm;height:6.066cm;" class="odt-zoomable" data-zoom-src="images/10000000000007C70000029FB2050FBF.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [1] 中，从 WampServer 中选择 [phpMyAdmin] 工具；</span></li>
+<li><span style="color: #000000">在 [2] 中，选择 [导入] 选项；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000069F000001FD91FB7BFE.png" width="680" height="204" style="display:inline-block; margin:4px;width:17.999cm;height:5.405cm;" class="odt-zoomable" data-zoom-src="images/100000000000069F000001FD91FB7BFE.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [3] 中，选择文件 [database/dbrdvmedecins.sql]；</span></li>
+<li><span style="color: #000000">在 [4] 中，运行该文件；</span></li>
+<li><span style="color: #000000">在 [5] 中，数据库已创建。</span></li>
+</ul>
+<p><a id="refheading569771429907001"></a></p>
+<h3 id="132-web-json">1.3.2. <span style="color: #4f81bd">Web 服务器 / JSON 实现</span></h3>
+<p><span style="color: #000000">使用 Spring Tool Suite (STS)，导入两个 Spring 4 服务器 Maven 项目：</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007830000033FAE3B8968.png" width="680" height="294" style="display:inline-block; margin:4px;width:17.999cm;height:7.779cm;" class="odt-zoomable" data-zoom-src="images/10000000000007830000033FAE3B8968.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [1] 和 [2] 中，导入 Maven 项目；</span></li>
+<li><span style="color: #000000">在 [3] 中，指定要导入的两个项目的父文件夹；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007B4000002F75DD11407.png" width="680" height="262" style="display:inline-block; margin:4px;width:17.999cm;height:6.929cm;" class="odt-zoomable" data-zoom-src="images/10000000000007B4000002F75DD11407.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [3] 中，列出了待导入的项目。这些项目可能包含错误。每个项目必须使用 &gt;=1.7 的编译器：</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002970000009EFA7963FB.png" width="464" height="111" style="display:inline-block; margin:4px;width:12.28cm;height:2.926cm;" class="odt-zoomable" data-zoom-src="images/10000000000002970000009EFA7963FB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p><span style="color: #000000">因此，需要 JVM 版本 &gt;=1.7：</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001D40000007A0EDB48C5.png" width="328" height="85" style="display:inline-block; margin:4px;width:8.67cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D40000007A0EDB48C5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p><span style="color: #000000">一旦不再出现 JVM 错误，我们就可以运行 [rdvmedecins-webapi-v3] 项目：</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007250000031CA4FC341D.png" width="680" height="296" style="display:inline-block; margin:4px;width:17.999cm;height:7.833cm;" class="odt-zoomable" data-zoom-src="images/10000000000007250000031CA4FC341D.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [4]、[5] 和 [6] 中，我们将 [rdvmedecins-webapi-v3] 项目作为 </span><a href="http://projects.spring.io/spring-boot/"><u><span style="color: #0563c1">Spring Boot</span></u></a><span style="color: #000000"> 应用程序运行；</span></li>
+</ul>
+<p><span style="color: #000000">随后，我们在 STS 控制台中获得了以下日志：</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">.</span><span class="w">   </span><span class="nx">____</span><span class="w">          </span><span class="nx">_</span><span class="w">            </span><span class="nx">__</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="nx">_</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w"> </span><span class="o">/</span><span class="err">\\</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">___</span><span class="s1">&#39;_ __ _ _(_)_ __  __ _ \ \ \ \</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="s1">( ( )\___ | &#39;</span><span class="nx">_</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">&#39;_| | &#39;</span><span class="nx">_</span><span class="w"> </span><span class="err">\</span><span class="o">/</span><span class="w"> </span><span class="nx">_</span><span class="sb">` | \ \ \ \</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="sb"> \\/  ___)| |_)| | | | | || (_| |  ) ) ) )</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="sb">  &#39;  |____| .__|_| |_|_| |_\__, | / / / /</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="sb"> =========|_|==============|___/=/_/_/_/</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="sb"> :: Spring Boot ::        (v1.0.0.RELEASE)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="sb">2014-06-05 12:22:34.049  INFO 9296 --- [           main] rdvmedecins.web.boot.Boot                : Starting Boot on Gportpers3 with PID 9296 (D:\data\istia-1314\polys\istia\angularjs-spring4\rdvmedecins-webapi\target\classes started by ST)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="sb">2014-06-05 12:22:34.122  INFO 9296 --- [           main] ationConfigEmbeddedWebApplicationContext : Refreshing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@4b4bee22: startup date [Thu Jun 05 12:22:34 CEST 2014]; root of context hierarchy</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="sb">2014-06-05 12:22:35.083  INFO 9296 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Overriding bean definition for bean &#39;org.springframework.boot.autoconfigure.AutoConfigurationPackages&#39;: replacing [Generic bean: class [org.springframework.boot.autoconfigure.AutoConfigurationPackages$BasePackages]; scope=; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null] with [Generic bean: class [org.springframework.boot.autoconfigure.AutoConfigurationPackages$BasePackages]; scope=; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null]</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="sb">...</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="sb"> s.b.c.e.t.TomcatEmbeddedServletContainer : Tomcat started on port(s): 8080/http</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="sb">2014-06-05 12:22:41.630  INFO 9296 --- [           main] rdvmedecins.web.boot.Boot : Started Boot in 8.0 seconds (JVM running for 8.944)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><span style="color: #000000">第 13-14 行：应用程序已在 Tomcat 服务器上启动。</span>
+<a id="refheading1590371672552291"></a></li>
+</ul>
+<h3 id="133-angular">1.3.3. <span style="color: #4f81bd">实现 Angular 客户端</span></h3>
+<p><span style="color: #000000">我们使用 WebStorm 打开 [rdvmedecins-angular-v2] 文件夹：</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006E9000002A1694871D6.png" width="680" height="259" style="display:inline-block; margin:4px;width:17.999cm;height:6.847cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E9000002A1694871D6.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [1] 中，选择 [打开目录] 选项；</span></li>
+<li><span style="color: #000000">在 [2] 中，选择 [rdvmedecins-angular-v2] 文件夹；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005C6000003E6AE578CB9.png" width="680" height="459" style="display:inline-block; margin:4px;width:17.999cm;height:12.153cm;" class="odt-zoomable" data-zoom-src="images/10000000000005C6000003E6AE578CB9.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [3] 中，选择文件夹树；</span></li>
+<li><span style="color: #000000">在 [4] 中，选择应用程序的主页 [app.html]；</span></li>
+<li><span style="color: #000000">在 [5] 中，使用现代浏览器打开它；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000007DF0000046C0B82B3CD.png" width="680" height="382" style="display:inline-block; margin:4px;width:17.999cm;height:10.112cm;" class="odt-zoomable" data-zoom-src="images/10000000000007DF0000046C0B82B3CD.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [6] 中，是应用程序的登录页面。这是一个面向医生的预约排程应用程序。该应用程序已在</span><a href="http://tahe.developpez.com/java/primefaces/"><u><span style="color: #0563c1">《JSF2、PrimeFaces 和 PrimeFaces Mobile 框架入门</span></u></a><span style="color: #000000">》文档中进行过介绍；</span></li>
+<li><span style="color: #000000">在 [7] 处，有一个复选框，可用于启用或禁用 [调试] 模式。该模式通过 [8] 框架的显示来标识，该框架展示当前视图的模型；</span></li>
+<li><span style="color: #000000">在 [9] 中，是一个以毫秒为单位的人为等待时间。其默认值为 0（不等待）。若 N 是该等待时间的数值，则任何用户操作都将在等待 N 毫秒后执行。这使您能够观察应用程序实现的等待管理机制；</span></li>
+<li><span style="color: #000000">在 [10] 中，是 Spring 4 服务器的 URL。根据前文所述，此处应为 [http://localhost:8080]；</span></li>
+<li><span style="color: #000000">在 [11] 和 [12] 中，填写希望使用该应用程序的用户名和密码。共有两个用户：</span><strong>admin/admin</strong><span style="color: #000000">（用户名/密码）具有 ADMIN 角色，</span><strong>user/user</strong><span style="color: #000000"> 具有 USER 角色。仅 ADMIN 角色拥有使用该应用程序的权限。USER 角色仅用于在此用例中演示服务器的响应；</span></li>
+<li><span style="color: #000000">在 [13] 中，是用于连接服务器的按钮；</span></li>
+<li><span style="color: #000000">在 [14] 中，应用程序的语言选项。共有两种语言：法语（默认）和英语。</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003F1000000CD42CB2AB2.png" width="505" height="103" style="display:inline-block; margin:4px;width:13.349cm;height:2.713cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F1000000CD42CB2AB2.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [1] 处，您进行登录；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003EF0000047D121B03AF.png" width="504" height="575" style="display:inline-block; margin:4px;width:13.323cm;height:15.201cm;" class="odt-zoomable" data-zoom-src="images/10000000000003EF0000047D121B03AF.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">登录后，您可以选择想要预约的医生 [2] 以及预约日期 [3]；</span></li>
+<li><span style="color: #000000">在[4]处，您可申请查看所选医生在指定日期的排班情况；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000039F000003E89CBA1112.png" width="464" height="500" style="display:inline-block; margin:4px;width:12.264cm;height:13.229cm;" class="odt-zoomable" data-zoom-src="images/100000000000039F000003E89CBA1112.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">显示医生日程后，您可以预约时段 [5]；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000046D00000344CC2465C5.png" width="567" height="418" style="display:inline-block; margin:4px;width:14.99cm;height:11.061cm;" class="odt-zoomable" data-zoom-src="images/100000000000046D00000344CC2465C5.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在[6]中选择就诊患者，并在[7]中确认选择；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000432000003EF376EAFAF.png" width="537" height="504" style="display:inline-block; margin:4px;width:14.208cm;height:13.323cm;" class="odt-zoomable" data-zoom-src="images/1000000000000432000003EF376EAFAF.png" /></td></tr></table>
+
+<p><span style="color: #000000">预约确认后，系统将自动返回日程表，新预约现已显示其中。该预约稍后可删除 [7]。</span></p>
+<p><span style="color: #000000">主要功能已介绍完毕。这些功能非常简单。未提及的功能主要是用于返回上一视图的导航功能。最后，让我们来谈谈语言设置：</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005BA000003B62BAA3BC6.png" width="680" height="441" style="display:inline-block; margin:4px;width:17.999cm;height:11.665cm;" class="odt-zoomable" data-zoom-src="images/10000000000005BA000003B62BAA3BC6.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在 [1] 中，您可以切换语言，从法语切换为英语；</span></li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000058E000003B4AAC56BD7.png" width="680" height="454" style="display:inline-block; margin:4px;width:17.999cm;height:12cm;" class="odt-zoomable" data-zoom-src="images/100000000000058E000003B4AAC56BD7.png" /></td></tr></table>
+
+<ul>
+<li><span style="color: #000000">在[2]中，界面切换为英文，包括日历；</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        本教程由 <strong>Serge Tahé</strong> 编写，根据
+<em>知识共享 署名-非商业性使用-
+相同方式共享 3.0 未移植</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
