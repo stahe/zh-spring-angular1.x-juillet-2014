@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://stahe.github.io/zh-spring-angular1.x-juillet-2014/ieun.html">
       
       
-        <link rel="prev" href="uningingonghengu.html">
+        <link rel="prev" href="ingonghengueuning.html">
       
       
         <link rel="next" href="uu.html">
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -357,14 +359,14 @@
   
   
     <li class="md-nav__item">
-      <a href="angular-js-euuan.html" class="md-nav__link">
+      <a href="angulareuuan-js.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Angular JS 客户端
+    3. Angular客户端 JS
   
 
     
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="uningingonghengu.html" class="md-nav__link">
+      <a href="ingonghengueuning.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. 运行应用程序
+    4. 应用程序的运行
   
 
     
@@ -485,33 +487,33 @@
 
 
 
-<p><a id="refheading1633332067866943"></a></p>
-<h1 id="5">5. <span style="color: #365f91"><strong><span style="color: #365f91">结论</span></strong></span></h1>
-<p><span style="color: #000000">我们开发了以下客户端/服务器应用程序：</span></p>
-<p><img src="images/1000000000000294000002EC2BFC7EC3.png" width="396" height="449" style="width:10.479cm;height:11.876cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000294000002EC2BFC7EC3.png" /></p>
-<p><span style="color: #000000">为了最终确定代码版本，我们不得不详细讲解了 AngularJS 和 Spring 4 框架的许多方面。因此，本文档可用于学习如何使用这两个框架。</span><a href="#refheading569731429907001"><u><span style="color: #0563c1">第 1.3</span></u></a><span style="color: #000000"> 节说明了代码的获取途径及其使用方法。</span></p>
+<p><span id="refheading1633332067866943" name="refheading1633332067866943" class="odt-bookmark-anchor"></span></p>
+<h1 id="5">5. <span style="color: #365f91">结论</span></h1>
+<p><span style="color: #000000">我们构建了以下客户端/服务器应用程序：</span></p>
+<p><img src="images/1000000000000294000002EC2BFC7EC3.png" width="396" height="449" style="width:10.479cm;height:11.869cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000294000002EC2BFC7EC3.png" /></p>
+<p><span style="color: #000000">为了最终确定代码版本，我们详细讲解了AngularJS和Spring 4框架的诸多要点。因此，本文档也可作为学习这两个框架的参考资料。</span><a href="ianie.html#refheading569731429907001"><u><span style="color: #0563c1">第1.3节</span></u></a><span style="color: #000000">说明了代码的获取途径及使用方法。</span></p>
 <p><span style="color: #000000">我们已证明该客户端/服务器应用程序可在多种环境中使用：</span></p>
 <ul>
-  <li><span style="color: #000000">作为传统的 Web 应用程序；</span>
+  <li><span style="color: #000000">作为经典的Web应用程序；</span>
   </li>
-  <li><span style="color: #000000">作为Android模拟器上的可执行二进制文件；</span>
+  <li><span style="color: #000000">作为可在 Android 模拟器上运行的可执行二进制文件；</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">需要再次强调的是，本教程对这两个框架的介绍并非面面俱到。对于 Angular，我们当然需要介绍其配套的测试工具。测试是编写应用程序时不可或缺的一步。Angular 相关的工具能够实现这些测试的自动化，并将其整合到持续集成流程中。</span></p>
-<p><span style="color: #000000">通过本次研究，我总结出两个关键要点：</span></p>
+<p><span style="color: #000000">需要再次强调的是，本教程对这两个框架的探讨并非面面俱到。对于 Angular，理应介绍其配套的测试工具。测试是应用程序开发过程中不可或缺的环节。围绕 Angular 的各类工具能够实现测试自动化，并将其纳入持续集成流程。</span></p>
+<p><span style="color: #000000">通过这次实践，我总结出两点：</span></p>
 <ul>
-  <li><span style="color: #000000">编写 </span><b>Spring </b><span style="color: #000000">Web 服务相对复杂。从一开始，我就熟悉 Spring 的概念。我仅在 Web 服务的安全配置以及后续的 CORS HTTP 头部管理方面遇到了困难——这两个领域我此前并不熟悉；</span>
+  <li><span style="color: #000000">编写 </span><b>Spring</b><span style="color: #000000"> Web 服务难度中等。从一开始，我就对 Spring 的概念很熟悉。我遇到的困难仅在于 Web 服务的安全性，以及后来在处理 HTTP、CORS 这些标头时，这两个领域是我之前不熟悉的；</span>
   </li>
-  <li><span style="color: #000000">编写 </span><b>Angular</b><span style="color: #000000"> 客户端则复杂得多，原因包括：</span>
+  <li><span style="color: #000000">而编写</span><b>Angular客户端</b><span style="color: #000000">则因多种原因复杂得多：</span>
     <ul>
-      <li><span style="color: #000000">我对 JavaScript 语言及其功能缺乏充分的了解；</span>
+      <li><span style="color: #000000">我对JavaScript语言及其功能了解不足；</span>
       </li>
-      <li><span style="color: #000000">我难以理解浏览器中的异步编程机制。我原本将其视为服务器端场景，在那里异步性是通过同时使用多个线程来实现的。而在浏览器中，仅有一个线程，异步任务是顺序处理而非并行处理的。更具体地说，异步任务可以并行运行（例如多个 HTTP 请求），但它们完成后触发的事件却是顺序处理的。 因此，无需管理并发执行及其伴随的诸多问题；</span>
+      <li><span style="color: #000000">我难以理解浏览器内部异步编程的运作机制。我当时是按照服务器上的思维方式来思考的，在服务器上，异步性是通过同时使用多个线程来实现的。而在浏览器中，只有一个线程，异步任务是依次处理的，而不是并行处理的。 更准确地说，异步任务本身可以并行执行（例如多个 HTTP 请求），但它们完成后触发的事件却是顺序处理的。因此，无需处理并发执行及其伴随的诸多问题；</span>
       </li>
-      <li><span style="color: #000000">Angular 是一个功能丰富的框架，包含众多概念（MVC、指令、服务、模型作用域等）。学习起来需要很长时间；</span>
+      <li><span style="color: #000000">Angular 是一个功能丰富的框架，包含众多概念（MVC、指令、服务、模型作用域等）。学习起来耗时较长；</span>
       </li>
-      <li><span style="color: #000000">Angular 并未强制规定特定的开发方法。因此，要实现相同的结果，可以使用不同的架构。这令人困惑。 我更习惯于封闭式框架，其中所有人都遵循相同的设计模式。因此，我一直致力于复现我在服务器端使用的设计模式。我对结果感到满意，因为我相信它是可复现的。这正是我所追求的。但我完全不知道自己是否偏离了 Angular 的“最佳实践”；</span>
+      <li><span style="color: #000000">Angular 并未强制规定开发方法。因此，为了达到相同的结果，可以使用不同的架构。这令人困惑。我更习惯于封闭式框架，其中所有人都使用相同的设计模式。因此，我一直在尝试复现我在服务器端使用的设计模式。 我对结果感到满意，因为我认为它是可复现的。这正是我所追求的。但我完全不知道自己是否偏离了 Angular 的“最佳实践”；</span>
       </li>
     </ul>
   </li>
